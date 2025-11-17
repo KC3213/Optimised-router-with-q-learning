@@ -1,0 +1,142 @@
+.error-overlay {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.error-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.error-dialog {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  min-width: 400px;
+  max-width: 600px;
+  overflow: hidden;
+}
+
+.error-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #f5f5f5;
+}
+
+.error-dialog.error .error-header {
+  background-color: #ffebee;
+  border-bottom-color: #ffcdd2;
+}
+
+.error-dialog.warning .error-header {
+  background-color: #fff8e1;
+  border-bottom-color: #ffecb3;
+}
+
+.error-dialog.info .error-header {
+  background-color: #e3f2fd;
+  border-bottom-color: #bbdefb;
+}
+
+.error-dialog.success .error-header {
+  background-color: #e8f5e8;
+  border-bottom-color: #c8e6c9;
+}
+
+.error-icon {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+}
+
+.error-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.error-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.error-close:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.error-content {
+  padding: 1.5rem;
+  line-height: 1.5;
+  color: #333;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.error-actions {
+  padding: 1rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #f9f9f9;
+}
+
+.error-button {
+  background-color: #2196f3;
+  color: white;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.error-button:hover {
+  background-color: #1976d2;
+}
+
+.error-dialog.error .error-button {
+  background-color: #f44336;
+}
+
+.error-dialog.error .error-button:hover {
+  background-color: #d32f2f;
+}
+
+.error-dialog.warning .error-button {
+  background-color: #ff9800;
+}
+
+.error-dialog.warning .error-button:hover {
+  background-color: #f57c00;
+}
+
+.error-dialog.success .error-button {
+  background-color: #4caf50;
+}
+
+.error-dialog.success .error-button:hover {
+  background-color: #388e3c;
+}

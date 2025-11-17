@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Click Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .toolbar {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 4px;
+        }
+        button.active {
+            background: #2196F3;
+            color: white;
+            border-color: #2196F3;
+        }
+        #canvas {
+            width: 800px;
+            height: 600px;
+            background: #f5f5f5;
+            border: 2px solid #333;
+            position: relative;
+            cursor: crosshair;
+        }
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .node.computer {
+            background: #FF9800;
+            border-radius: 4px;
+        }
+        .node.router {
+            background: #2196F3;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e3f2fd;
+            border-radius: 4px;
+        }
+        #console {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log {
+            margin: 2px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Canvas Click Test - Route Packet RL</h1>
+    <p>This tests if basic click functionality works in your browser.</p>
+    
+    <div class="toolbar">
+        <button id="btnComputer">Add Computer</button>
+        <button id="btnRouter">Add Router</button>
+        <button id="btnClear">Clear All</button>
+    </div>
+    
+    <div id="canvas"></div>
+    
+    <div id="status">
+        <strong>Status:</strong> <span id="statusText">Click a button to start</span>
+    </div>
+    
+    <div id="console">
+        <strong>Console Log:</strong>
+        <div id="consoleOutput"></div>
+    </div>
+    
+    <script>
+        let mode = null
+        let nodeCount = { computer: 0, router: 0 }
+        
+        const canvas = document.getElementById('canvas')
+        const btnComputer = document.getElementById('btnComputer')
+        const btnRouter = document.getElementById('btnRouter')
+        const btnClear = document.getElementById('btnClear')
+        const statusText = document.getElementById('statusText')
+        const consoleOutput = document.getElementById('consoleOutput')
+        
+        function log(message) {
+            const logEntry = document.createElement('div')
+            logEntry.className = 'log'
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`
+            consoleOutput.appendChild(logEntry)
+            consoleOutput.scrollTop = consoleOutput.scrollHeight
+            console.log(message)
+        }
+        
+        function setMode(newMode) {
+            mode = newMode
+            btnComputer.classList.remove('active')
+            btnRouter.classList.remove('active')
+            
+            if (newMode === 'computer') {
+                btnComputer.classList.add('active')
+                statusText.textContent = 'Click on canvas to add Computer'
+                log('Mode set to: Add Computer')
+            } else if (newMode === 'router') {
+                btnRouter.classList.add('active')
+                statusText.textContent = 'Click on canvas to add Router'
+                log('Mode set to: Add Router')
+            } else {
+                statusText.textContent = 'Click a button to start'
+                log('Mode cleared')
+            }
+        }
+        
+        btnComputer.addEventListener('click', () => {
+            setMode(mode === 'computer' ? null : 'computer')
+        })
+        
+        btnRouter.addEventListener('click', () => {
+            setMode(mode === 'router' ? null : 'router')
+        })
+        
+        btnClear.addEventListener('click', () => {
+            canvas.innerHTML = ''
+            nodeCount = { computer: 0, router: 0 }
+            setMode(null)
+            log('Canvas cleared')
+        })
+        
+        canvas.addEventListener('click', (e) => {
+            log(`Canvas clicked at (${e.offsetX}, ${e.offsetY})`)
+            
+            if (!mode) {
+                log('No mode active - click Add Computer or Add Router first')
+                return
+            }
+            
+            const rect = canvas.getBoundingClientRect()
+            const x = e.clientX - rect.left
+            const y = e.clientY - rect.top
+            
+            log(`Creating ${mode} node at (${x}, ${y})`)
+            
+            const node = document.createElement('div')
+            node.className = `node ${mode}`
+            node.style.left = x + 'px'
+            node.style.top = y + 'px'
+            
+            nodeCount[mode]++
+            node.textContent = mode === 'computer' ? `C${nodeCount.computer}` : `R${nodeCount.router}`
+            
+            canvas.appendChild(node)
+            log(`✓ ${mode} node added successfully: ${node.textContent}`)
+            
+            setMode(null)
+        })
+        
+        log('Test page loaded successfully')
+        log('Click "Add Computer" or "Add Router", then click on the gray canvas')
+    </script>
+</body>
+</html>
