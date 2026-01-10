@@ -98,7 +98,6 @@ def load_topology():
     """
     try:
         data = request.get_json()
-        
         if not data:
             return jsonify({
                 'status': 'error',
@@ -324,13 +323,13 @@ def start_training():
     
     Returns:
     {
-        "status": "training_started",
+        "status": "training_started",  
         "session_id": "uuid"
     }
     """
     try:
         data = request.get_json()
-        
+        print("START TRAINING JSON BODY:", data)
         if not data:
             return jsonify({
                 'status': 'error',
