@@ -107,9 +107,7 @@ The Q-Learning agent:
 ## Next Steps
 
 - Read `README.md` for full documentation
-- Check `backend/TEST_RESULTS.md` for test coverage
-- Explore `backend/api/README.md` for API details
-- Review `.kiro/specs/` for design documentation
+
 
 ## Need Help?
 
